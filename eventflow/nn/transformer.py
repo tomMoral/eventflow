@@ -4,7 +4,7 @@ import math
 import torch as th
 from torch import nn
 import copy
-from nn.point_mlp import PositionalEmbedding, Linear
+from eventflow.nn.point_mlp import PositionalEmbedding, Linear
 
 def attention(query, key, value, mask=None, dropout=None):
     d_k = query.size(-1)

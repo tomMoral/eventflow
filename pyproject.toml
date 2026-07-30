@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eventflow"
+version = "0.1.0"
+description = "EventFlow: Flow Matching for Point Processes (packaged fork of GavinKerrigan/eventflow for pip/benchopt installability)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Gavin Kerrigan" }]
+
+# Heavy / environment-pinned packages (numpy, scipy, torch, torchvision) are
+# left unpinned so an existing satisfied environment (e.g. a CUDA-pinned conda
+# env) is not disturbed on `pip install`. Only EventFlow-idiosyncratic pins are
+# kept: typeguard<3 is required by torchtyping.
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "torch",
+    "torchvision",
+    "lightning>=2",
+    "tensorboard",
+    "einops",
+    "typeguard>=2.13,<3",
+    "torchtyping",
+    "tqdm",
+]
+
+[project.urls]
+Upstream = "https://github.com/GavinKerrigan/eventflow"
+Paper = "https://arxiv.org/abs/2410.07430"
+
+# Single top-level package `eventflow` (with subpackages flows/nn/point_processes),
+# so nothing generic like `nn` or `flows` lands on the top-level import namespace.
+# Loose top-level training/eval scripts and data/ are intentionally not packaged.
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["eventflow*"]

@@ -2,7 +2,7 @@ import numpy as np
 import torch as th
 import torch
 from einops import repeat
-from point_processes.metrics import MMD, counting_distance, match_shapes
+from eventflow.point_processes.metrics import MMD, counting_distance, match_shapes
 from collections import defaultdict
 
 NUM_TEST_STEPS = 25

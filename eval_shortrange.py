@@ -7,12 +7,12 @@ from collections import defaultdict
 import torch as th
 from lightning.pytorch import seed_everything
 
-import point_processes.data as Data
-from nn.transformer import (
+import eventflow.point_processes.data as Data
+from eventflow.nn.transformer import (
     make_model,
     PredictionPointDataModel,
 )
-from flows.conditional_flow import (
+from eventflow.flows.conditional_flow import (
     ConditionalFlowMatching,
     NPoint,
     calc_forecast_w1,
@@ -20,9 +20,9 @@ from flows.conditional_flow import (
     calc_forecast_mape,
     calc_forecast_crps,
 )
-from flows.interpolant import GaussianInterpolant
-from flows.prior import GAUSS_prior_sorted
-from flows.eval import (
+from eventflow.flows.interpolant import GaussianInterpolant
+from eventflow.flows.prior import GAUSS_prior_sorted
+from eventflow.flows.eval import (
     generate_samples,
     generate_split_times,
 )

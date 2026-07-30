@@ -1,8 +1,8 @@
 import torch.nn as nn
 
-from flows.prior import sort_masked
-from flows.flow import *
-from flows.eval import *
+from eventflow.flows.prior import sort_masked
+from eventflow.flows.flow import *
+from eventflow.flows.eval import *
 
 
 ## lightning module for flows

@@ -7,11 +7,11 @@ import pytorch_lightning as L
 from pytorch_lightning import seed_everything, loggers
 from pytorch_lightning.callbacks import ModelCheckpoint
 
-import point_processes.data as Data
-from flows.conditional_flow import ConditionalFlowMatching
-from flows.prior import GAUSS_prior_sorted
-from flows.interpolant import GaussianInterpolant
-from nn.transformer import make_model
+import eventflow.point_processes.data as Data
+from eventflow.flows.conditional_flow import ConditionalFlowMatching
+from eventflow.flows.prior import GAUSS_prior_sorted
+from eventflow.flows.interpolant import GaussianInterpolant
+from eventflow.nn.transformer import make_model
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Train conditional flow model.")

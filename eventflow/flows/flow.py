@@ -1,7 +1,7 @@
 import torch as th
 import pytorch_lightning as L
 
-from flows.eval import *
+from eventflow.flows.eval import *
 
 
 def normalize(tensor, T_max):

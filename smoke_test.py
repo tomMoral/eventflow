@@ -10,11 +10,11 @@ import pytorch_lightning as L
 from lightning.pytorch import seed_everything
 from pytorch_lightning import loggers
 
-import point_processes.data as Data
-from flows.conditional_flow import ConditionalFlowMatching, NPoint
-from flows.prior import GAUSS_prior_sorted
-from flows.interpolant import GaussianInterpolant
-from nn.transformer import make_model
+import eventflow.point_processes.data as Data
+from eventflow.flows.conditional_flow import ConditionalFlowMatching, NPoint
+from eventflow.flows.prior import GAUSS_prior_sorted
+from eventflow.flows.interpolant import GaussianInterpolant
+from eventflow.nn.transformer import make_model
 
 seed_everything(1)
 th.backends.cudnn.deterministic = True
@@ -70,7 +70,7 @@ print(f"NPoint checkpoint saved: {npt_path} ({npt_path.stat().st_size / 1e6:.1f}
 # --- Test 3: Load checkpoints and evaluate ---
 print("\n=== Test 3: Load & Eval ===")
 from eval_shortrange import load_model
-from flows.eval import calc_forecast_w1, calc_forecast_mape
+from eventflow.flows.eval import calc_forecast_w1, calc_forecast_mape
 
 eval_data = Data.DataModule(Path("./data"), dataset, forecast=True, batch_size=16, use_whole_val_batch=False)
 eval_data.prepare_data()
