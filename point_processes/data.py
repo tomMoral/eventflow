@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import List, Tuple, Union
 
 import numpy as np
-import pytorch_lightning as pl
+import lightning.pytorch as pl
 import torch
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import DataLoader, random_split

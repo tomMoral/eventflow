@@ -1,5 +1,5 @@
 import torch as th
-import pytorch_lightning as L
+import lightning.pytorch as L
 
 from flows.eval import *
 

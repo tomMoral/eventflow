@@ -3,9 +3,9 @@ import time
 from pathlib import Path
 
 import torch as th
-import pytorch_lightning as L
-from pytorch_lightning import seed_everything, loggers
-from pytorch_lightning.callbacks import ModelCheckpoint
+import lightning.pytorch as L
+from lightning.pytorch import seed_everything, loggers
+from lightning.pytorch.callbacks import ModelCheckpoint
 
 import point_processes.data as Data
 from flows.conditional_flow import ConditionalFlowMatching
@@ -93,7 +93,7 @@ if __name__ == '__main__':
     ).to(device)
 
     # Logger and trainer
-    tb_logger = loggers.TensorBoardLogger(save_dir)
+    tb_logger = loggers.CSVLogger(save_dir)
     trainer = L.Trainer(
         accelerator=device,
         devices=1,

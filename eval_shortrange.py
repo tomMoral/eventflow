@@ -28,6 +28,18 @@ from flows.eval import (
 )
 
 # Fix for PyTorch 2.6+ weights_only issue
+# PATCHED (env compat, no semantic change): torch>=2.6 defaults weights_only=True.
+# These checkpoints pickle nn.Module hyperparameters (their save_hyperparameters
+# keeps `model`), so the strict loader rejects them -- first on nn.Sequential,
+# and allow-listing one class at a time just surfaces the next. We produced
+# these checkpoints ourselves, so relaxing the flag is safe here.
+_orig_torch_load = th.load
+def _torch_load_compat(*args, **kwargs):
+    kwargs["weights_only"] = False   # FORCE: Lightning passes weights_only=True explicitly,
+                                     # so setdefault() is silently ignored.
+    return _orig_torch_load(*args, **kwargs)
+th.load = _torch_load_compat
+
 th.serialization.add_safe_globals([ConditionalFlowMatching, NPoint])
 device = 'cuda'
 

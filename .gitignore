@@ -1,0 +1,21 @@
+# Datasets — fetched per the README (shchur/triangular-tpp), never committed.
+# `data/put_data_here.pkl` is the upstream placeholder and stays tracked.
+data/*.pkl
+!data/put_data_here.pkl
+
+# Backups of upstream files taken before patching them for a modern stack.
+*.orig
+
+# Training artifacts
+lightning_logs/
+checkpoints/
+*.ckpt
+outputs/
+
+# SLURM job logs from the sbatch_upstream_* scripts (%x_%j.log / %x_%A_%a.log)
+*.log
+slurm-*.out
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
